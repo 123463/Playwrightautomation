@@ -10,8 +10,9 @@ export default defineConfig({
   
   workers: process.env.CI ? 1 : undefined,
   
-  reporter: 'html',
+  reporter: [['html',{outputFolder:"playwright-report"}],['allure-playwright'],['list'],['junit',{outputFile:"playwright-report/abc.xml"} ]],
   use: {
+    //  storageState: "auth.json",
     slowMo: 500,
     viewPort: {width:1280, height:720},
     screenShot: 'only-on-failure',
