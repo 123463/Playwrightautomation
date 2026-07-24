@@ -1,4 +1,4 @@
-import{test, expect} from '@playwright/test';
+import{test, expect,} from '@playwright/test';
 test.describe('Automation Exercise',()=>{
 /*test('this is a new test', async({page})=>{
 
@@ -9,7 +9,7 @@ test.describe('Automation Exercise',()=>{
    await page.waitForTimeout(4000);
 })*/
 
-test('this is register page', async({page})=>{
+test('this is register page', async({page}, testinfo)=>{
 await test.step('Navigate to url "http://automationexercise.com"', async()=>
 {
    await page.goto('http://automationexercise.com');
@@ -17,6 +17,13 @@ await test.step('Navigate to url "http://automationexercise.com"', async()=>
 });
 await test.step(' Verify that home page is visible successfully', async()=>{
        const logo= await page.locator('//img[@alt="Website for automation practice"]')
+       await page.screenshot({path: "download/abc.png"});
+       await testinfo.attach('homepage',{
+      path :"download/abc.png" ,
+         contentType : "image/png",
+    
+} )
+
       await  expect(logo).toBeVisible();
   });
   await test.step(' Click on "Signup / Login button" ', async()=>{
@@ -33,13 +40,20 @@ await test.step(' Verify that home page is visible successfully', async()=>{
   await test.step('Enter name and email address', async()=>{
     await page.locator('//input[@placeholder="Name" and @data-qa="signup-name"]').fill('tajniha123');
     await page.locator('//input[@data-qa="signup-email"]').fill('tajniha98@gmail.com')
-    await page.pause();
+   // await page.pause();
     await page.waitForTimeout(2000);
     
   });
   await test.step('Click "Signup |button"', async({})=>{
   
     await page.locator('//button[@data-qa="signup-button"]').click();
+           await testinfo.attach('abc',{
+      body : await page.screenshot() ,
+         contentType : "image/png",
+    
+} )
+
+
   });
   await test.step('Verify that "ENTER ACCOUNT INFORMATION" is visible', async({})=>{
 
@@ -116,6 +130,16 @@ await test.step(' Verify that "ACCOUNT DELETED! is visible and click "Continue" 
   const acdel=await page.locator('//b[text()="Account Deleted!"]')
   await expect(acdel).toBeVisible();
   await page.locator('//a[@data-qa="continue-button"]').click();
+
+await testinfo.attach('abc',{
+    path : "token.json",
+    contentType : "application/json",
+    
+} )
+
+
+  
+
     
   });
 
